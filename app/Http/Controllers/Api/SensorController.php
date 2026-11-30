@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreSensorRequest;
 use App\Http\Requests\UpdateSensorRequest;
+use App\Http\Resources\SensorResource;
 use App\Models\Sensor;
 use App\Services\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -16,7 +17,9 @@ class SensorController extends Controller
     {
         $this->authorize('viewAny', Sensor::class);
 
-        return ApiResponse::success(Sensor::orderBy('id')->paginate(20));
+        return ApiResponse::success(
+            SensorResource::collection(Sensor::orderBy('id')->paginate(20))
+        );
     }
 
     public function show(int $id): JsonResponse
@@ -24,14 +27,18 @@ class SensorController extends Controller
         $sensor = Sensor::findOrFail($id);
         $this->authorize('view', $sensor);
 
-        return ApiResponse::success($sensor);
+        return ApiResponse::success(new SensorResource($sensor));
     }
 
     public function store(StoreSensorRequest $request): JsonResponse
     {
         $sensor = Sensor::create($request->validated());
 
-        return ApiResponse::success($sensor, 'Sensor created', 201);
+        return ApiResponse::success(
+            new SensorResource($sensor),
+            'Sensor created',
+            201
+        );
     }
 
     public function update(UpdateSensorRequest $request, int $id): JsonResponse
@@ -39,7 +46,11 @@ class SensorController extends Controller
         $sensor = Sensor::findOrFail($id);
         $sensor->update($request->validated());
 
-        return ApiResponse::success($sensor, 'Sensor updated');
+        return ApiResponse::success(
+            new SensorResource($sensor), 
+            'Sensor updated'
+        );
+
     }
 
     public function destroy(int $id): JsonResponse

@@ -27,6 +27,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index(['tenant_id', 'webhook_endpoint_id', 'status']);
+            $table->index(['tenant_id', 'created_at']);
             $table->index('event_id');
         });
     }

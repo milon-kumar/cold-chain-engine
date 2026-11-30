@@ -4,7 +4,7 @@ namespace App\Policies;
 
 use App\Models\User;
 
-class WebhookDeliveryPolicy
+class WebhookDeliveryPolicy extends TenantResourcePolicy
 {
     public function resend(User $user, $model): bool
     {

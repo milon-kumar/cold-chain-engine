@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SensorController;
 use App\Http\Controllers\Api\AlertRuleController;
 use App\Http\Controllers\Api\WebhookEndpointController;
@@ -14,6 +15,12 @@ Route::post('/login', [AuthController::class, 'login']);
 
 
 Route::middleware(['auth:sanctum', 'tenant'])->group(function () {
+    Route::prefix('reports')->group(function () {
+        Route::get('/alerts', [ReportController::class, 'alerts']);
+        Route::get('/sensor-status', [ReportController::class, 'sensorStatus']);
+        Route::get('/webhook-deliveries', [ReportController::class, 'webhookDeliveries']);
+    });
+
     Route::get('/me', [AuthController::class, 'me']);
 
     Route::apiResource('sensors', SensorController::class)->parameters(['sensors' => 'id']);
