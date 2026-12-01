@@ -16,46 +16,42 @@ class WebhookEndpointController extends Controller
 {
      public function index(): JsonResponse
     {
-        $this->authorize('viewAny', WebhookEndpoint::class);
         $webhookEndpoints = WebhookEndpoint::orderBy('id')->paginate(20);
 
         return ApiResponse::success(WebhookEndpointResource::collection($webhookEndpoints));
     }
 
-    public function show(int $id): JsonResponse
+    public function show(WebhookEndpoint $webhookEndpoint): JsonResponse
     {
-        $endpoint = WebhookEndpoint::findOrFail($id);
-        $this->authorize('view', $endpoint);
+        $this->authorize('view', $webhookEndpoint);
 
-        return ApiResponse::success(new WebhookEndpointResource($endpoint));
+        return ApiResponse::success(new WebhookEndpointResource($webhookEndpoint));
     }
 
     public function store(StoreWebhookEndpointRequest $request): JsonResponse
     {
         $secret = 'whsec_' . Str::random(40);
 
-        $endpoint = WebhookEndpoint::create($request->validated() + ['secret' => $secret]);
+        $webhookEndpoint = WebhookEndpoint::create($request->validated() + ['secret' => $secret]);
 
         return ApiResponse::success(
-            (new WebhookEndpointResource($endpoint))->withSecret(),
+            (new WebhookEndpointResource($webhookEndpoint))->withSecret(),
             'Webhook endpoint created',
             201
         );
     }
 
-    public function update(UpdateWebhookEndpointRequest $request, int $id): JsonResponse
+    public function update(UpdateWebhookEndpointRequest $request, WebhookEndpoint $webhookEndpoint): JsonResponse
     {
-        $endpoint = WebhookEndpoint::findOrFail($id);
-        $endpoint->update($request->validated());
+        $webhookEndpoint->update($request->validated());
 
-        return ApiResponse::success(new WebhookEndpointResource(($endpoint)), 'Webhook endpoint updated');
+        return ApiResponse::success(new WebhookEndpointResource(($webhookEndpoint)), 'Webhook endpoint updated');
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(WebhookEndpoint $webhookEndpoint): JsonResponse
     {
-        $endpoint = WebhookEndpoint::findOrFail($id);
-        $this->authorize('delete', $endpoint);
-        $endpoint->delete();
+        $this->authorize('delete', $webhookEndpoint);
+        $webhookEndpoint->delete();
 
         return ApiResponse::success(null, 'Webhook endpoint deleted');
     }

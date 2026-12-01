@@ -31,10 +31,6 @@ class CheckOfflineSensors extends Command
         return self::SUCCESS;
     }
 
-    /**
-     * Scheduler-এ কোনো tenant বাঁধা থাকে না, তাই সব tenant-এর সেন্সর দেখতে scope বন্ধ।
-     * last_seen_at null মানে সেন্সর এখনও একবারও ডাটা পাঠায়নি, তাদের offline ধরছি না।
-     */
     private function silentSensors(): Builder
     {
         return Sensor::withoutGlobalScopes()
@@ -48,8 +44,6 @@ class CheckOfflineSensors extends Command
 
     private function markOffline(Sensor $sensor): bool
     {
-        // একই শর্তসহ update: দুটো scheduler একসাথে চললেও, বা এর মধ্যে নতুন রিডিং এলেও
-        // শুধু একজনের কাছেই 1 ফেরত আসবে
         $changed = $this->silentSensors()
             ->where('id', $sensor->id)
             ->update(['is_offline' => true]);

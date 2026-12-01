@@ -11,14 +11,12 @@ use Illuminate\Http\Request;
 
 class WebhookDeliveryController extends Controller
 {
-    public function resend(int $id): JsonResponse
+    public function resend(WebhookDelivery $webhookDelivery): JsonResponse
     {
-        $delivery = WebhookDelivery::findOrFail($id);
-        $this->authorize('resend', $delivery);
 
-        $delivery->update(['status' => 'pending', 'attempt' => 0, 'next_retry_at' => null]);
+        $webhookDelivery->update(['status' => 'pending', 'attempt' => 0, 'next_retry_at' => null]);
 
-        SendWebhookJob::dispatch(app('tenant')->id, $delivery->id);
+        SendWebhookJob::dispatch(app('tenant')->id, $webhookDelivery->id);
 
         return ApiResponse::success(null, 'Webhook re-send queued', 202);
     }

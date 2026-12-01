@@ -13,20 +13,15 @@ use Illuminate\Http\JsonResponse;
 
 class SensorController extends Controller
 {
-     public function index(): JsonResponse
+    public function index(): JsonResponse
     {
-        $this->authorize('viewAny', Sensor::class);
-
         return ApiResponse::success(
             SensorResource::collection(Sensor::orderBy('id')->paginate(20))
         );
     }
 
-    public function show(int $id): JsonResponse
+    public function show(Sensor $sensor): JsonResponse
     {
-        $sensor = Sensor::findOrFail($id);
-        $this->authorize('view', $sensor);
-
         return ApiResponse::success(new SensorResource($sensor));
     }
 
@@ -41,22 +36,18 @@ class SensorController extends Controller
         );
     }
 
-    public function update(UpdateSensorRequest $request, int $id): JsonResponse
+    public function update(UpdateSensorRequest $request, Sensor $sensor): JsonResponse
     {
-        $sensor = Sensor::findOrFail($id);
         $sensor->update($request->validated());
 
         return ApiResponse::success(
             new SensorResource($sensor), 
             'Sensor updated'
         );
-
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Sensor $sensor): JsonResponse
     {
-        $sensor = Sensor::findOrFail($id);
-        $this->authorize('delete', $sensor);
         $sensor->delete();
 
         return ApiResponse::success(null, 'Sensor deleted');

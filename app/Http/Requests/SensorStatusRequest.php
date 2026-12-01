@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use App\Models\Sensor;
 use Illuminate\Validation\Rule;
 
 class SensorStatusRequest extends FormRequest
@@ -14,7 +13,7 @@ class SensorStatusRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->can('viewAny', Sensor::class);
+        return true;
     }
 
     /**

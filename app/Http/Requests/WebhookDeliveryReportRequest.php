@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use App\Models\WebhookDelivery;
 use Illuminate\Validation\Rule;
 
 class WebhookDeliveryReportRequest extends FormRequest
@@ -14,7 +13,7 @@ class WebhookDeliveryReportRequest extends FormRequest
      */
     public function authorize(): bool
     {
-         return $this->user()->can('viewAny', WebhookDelivery::class);
+        return true;
     }
 
     /**

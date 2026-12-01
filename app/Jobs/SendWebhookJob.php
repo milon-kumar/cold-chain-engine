@@ -16,8 +16,7 @@ class SendWebhookJob implements ShouldQueue
       use Queueable;
       
     public int $tries = 6;
-
-    // সেকেন্ডে: ১, ২, ৪, ৮, ১৬ মিনিট
+    
     public function backoff(): array
     {
         return [60, 120, 240, 480, 960];
@@ -62,10 +61,8 @@ class SendWebhookJob implements ShouldQueue
             return;
         }
 
-        // এই job-এর retry শেষ হলে যেন নিজে নিজে আবার না আসে, তাই attempt আমরা নিজে গুনছি
         $delivery->increment('attempt');
 
-        // SSRF: পাঠানোর ঠিক আগে আবার চেক। এটা retry করে লাভ নেই, তাই সরাসরি failed
         // if (! UrlGuard::isSafe($endpoint->url)) {
         //     $delivery->update([
         //         'status' => 'failed',
@@ -75,14 +72,13 @@ class SendWebhookJob implements ShouldQueue
         //     return;
         // }
 
-        // JSON একবারই বানাই, signature আর body হুবহু একই বাইটের হতে হবে
         $body = json_encode($delivery->payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         $signature = hash_hmac('sha256', $body, $endpoint->secret);
 
         try {
             $response = Http::timeout(5)
                 ->connectTimeout(5)
-                ->withoutRedirecting()   // redirect দিয়ে private IP-তে ঘুরিয়ে SSRF করা আটকাতে
+                ->withoutRedirecting()
                 ->withHeaders([
                     'Content-Type'    => 'application/json',
                     'X-Signature'     => $signature,
@@ -107,7 +103,6 @@ class SendWebhookJob implements ShouldQueue
 
             $this->recordFailure($delivery, $code, $responseBody);
         } catch (Throwable $e) {
-            // timeout, connection refused, DNS ব্যর্থ ইত্যাদি
             $this->recordFailure($delivery, null, mb_substr($e->getMessage(), 0, 1000));
         }
     }
@@ -127,7 +122,6 @@ class SendWebhookJob implements ShouldQueue
         ]);
 
         if (! $isLastTry) {
-            // exception ছুড়লে Laravel backoff() অনুযায়ী job আবার queue-তে দেয়
             throw new \RuntimeException("Webhook delivery failed (attempt {$this->attempts()})");
         }
     }

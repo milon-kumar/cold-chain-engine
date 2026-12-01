@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Sensor;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -13,7 +12,7 @@ class UpdateSensorRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->can('update', Sensor::findOrFail($this->route('id')));
+        return true;
     }
 
     /**

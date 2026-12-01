@@ -17,7 +17,7 @@ class WebhookDispatcher
             ->filter(fn ($endpoint) => in_array($eventType, $endpoint->events ?? [], true));
 
         foreach ($endpoints as $endpoint) {
-            $eventId = (string) Str::uuid();   // retry-তে এই id-ই থাকবে
+            $eventId = (string) Str::uuid();
 
             $delivery = WebhookDelivery::create([
                 'webhook_endpoint_id' => $endpoint->id,
@@ -31,8 +31,7 @@ class WebhookDispatcher
                 ],
                 'status' => 'pending',
             ]);
-
-            // transaction commit হওয়ার পরেই job queue-তে যাবে
+            
             SendWebhookJob::dispatch($tenantId, $delivery->id)->afterCommit();
         }
     }

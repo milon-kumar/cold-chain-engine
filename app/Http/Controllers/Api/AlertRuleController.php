@@ -13,42 +13,36 @@ use Illuminate\Http\JsonResponse;
 
 class AlertRuleController extends Controller
 {
-      public function index(): JsonResponse
+    public function index(): JsonResponse
     {
-        $this->authorize('viewAny', AlertRule::class);
         $alerts = AlertRule::with('sensor:id,sensor_uid,name')->orderBy('id')->paginate(20);
 
         return ApiResponse::success(AlertResource::collection($alerts));
     }
 
-    public function show(int $id): JsonResponse
+    public function show(AlertRule $alertRule): JsonResponse
     {
-        $rule = AlertRule::with('sensor:id,sensor_uid,name')->findOrFail($id);
-        $this->authorize('view', $rule);
-
-        return ApiResponse::success(new AlertResource($rule));
+        return ApiResponse::success(new AlertResource($alertRule));
     }
 
     public function store(StoreAlertRuleRequest $request): JsonResponse
     {
-        $rule = AlertRule::create($request->validated());
+        $alertRule = AlertRule::create($request->validated());
 
-        return ApiResponse::success(new AlertResource($rule), 'Alert rule created', 201);
+        return ApiResponse::success(new AlertResource($alertRule), 'Alert rule created', 201);
     }
 
-    public function update(UpdateAlertRuleRequest $request, int $id): JsonResponse
+    public function update(UpdateAlertRuleRequest $request, AlertRule $alertRule): JsonResponse
     {
-        $rule = AlertRule::findOrFail($id);
-        $rule->update($request->validated());
+        $alertRule->update($request->validated());
 
-        return ApiResponse::success(new AlertResource($rule), 'Alert rule updated');
+        return ApiResponse::success(new AlertResource($alertRule), 'Alert rule updated');
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(AlertRule $alertRule): JsonResponse
     {
-        $rule = AlertRule::findOrFail($id);
-        $this->authorize('delete', $rule);
-        $rule->delete();
+        $this->authorize('delete', $alertRule);
+        $alertRule->delete();
 
         return ApiResponse::success(null, 'Alert rule deleted');
     }

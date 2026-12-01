@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Models\WebhookEndpoint;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -14,7 +13,7 @@ class StoreWebhookEndpointRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->can('create', WebhookEndpoint::class);
+        return true;
     }
 
     /**
