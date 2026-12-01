@@ -15,8 +15,8 @@ use App\Models\AlertRule;
 use App\Models\WebhookEndpoint;
 
 Route::post('/readings', [ReadingController::class, 'store'])->middleware(['tenant.apikey', 'throttle:readings']);
-
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout']);
 
 
 Route::middleware(['auth:sanctum', 'tenant'])->group(function () {

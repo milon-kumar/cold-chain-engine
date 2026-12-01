@@ -92,9 +92,7 @@ class ProcessSensorReadingJob implements ShouldQueue
             return;
         }
 
-        $breached = $rule->condition === '>'
-            ? $this->value > $rule->threshold
-            : $this->value < $rule->threshold;
+        $breached = $rule->condition === '>' ? $this->value > $rule->threshold : $this->value < $rule->threshold;
 
         if ($breached) {
             if ($rule->breach_started_at === null) {
@@ -103,9 +101,7 @@ class ProcessSensorReadingJob implements ShouldQueue
 
             $elapsedSeconds = $at->timestamp - $rule->breach_started_at->timestamp;
 
-            if ($rule->current_state !== 'ALERTING'
-                && $elapsedSeconds >= $rule->duration_minutes * 60) {
-
+            if ($rule->current_state !== 'ALERTING' && $elapsedSeconds >= $rule->duration_minutes * 60) {
                 $rule->current_state = 'ALERTING';
 
                 $alert = Alert::create([

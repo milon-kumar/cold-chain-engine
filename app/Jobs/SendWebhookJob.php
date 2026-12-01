@@ -63,15 +63,6 @@ class SendWebhookJob implements ShouldQueue
 
         $delivery->increment('attempt');
 
-        // if (! UrlGuard::isSafe($endpoint->url)) {
-        //     $delivery->update([
-        //         'status' => 'failed',
-        //         'response_body' => 'Blocked: URL resolves to a private or reserved address',
-        //         'next_retry_at' => null,
-        //     ]);
-        //     return;
-        // }
-
         $body = json_encode($delivery->payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         $signature = hash_hmac('sha256', $body, $endpoint->secret);
 

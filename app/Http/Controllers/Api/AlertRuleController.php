@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreAlertRuleRequest;
 use App\Http\Requests\UpdateAlertRuleRequest;
-use App\Http\Resources\AlertResource;
+use App\Http\Resources\AlertRuleResource;
 use App\Models\AlertRule;
 use App\Services\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -17,26 +17,26 @@ class AlertRuleController extends Controller
     {
         $alerts = AlertRule::with('sensor:id,sensor_uid,name')->orderBy('id')->paginate(20);
 
-        return ApiResponse::success(AlertResource::collection($alerts));
+        return ApiResponse::success(AlertRuleResource::collection($alerts));
     }
 
     public function show(AlertRule $alertRule): JsonResponse
     {
-        return ApiResponse::success(new AlertResource($alertRule));
+        return ApiResponse::success(new AlertRuleResource($alertRule));
     }
 
     public function store(StoreAlertRuleRequest $request): JsonResponse
     {
         $alertRule = AlertRule::create($request->validated());
 
-        return ApiResponse::success(new AlertResource($alertRule), 'Alert rule created', 201);
+        return ApiResponse::success(new AlertRuleResource($alertRule), 'Alert rule created', 201);
     }
 
     public function update(UpdateAlertRuleRequest $request, AlertRule $alertRule): JsonResponse
     {
         $alertRule->update($request->validated());
 
-        return ApiResponse::success(new AlertResource($alertRule), 'Alert rule updated');
+        return ApiResponse::success(new AlertRuleResource($alertRule), 'Alert rule updated');
     }
 
     public function destroy(AlertRule $alertRule): JsonResponse

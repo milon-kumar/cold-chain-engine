@@ -2,7 +2,8 @@
 
 **GitHub Repository:** `https://github.com/milon-kumar/cold-chain-engine.git` <br/>
 **Api Documentation:** `https://documenter.getpostman.com/view/17293494/2sBYPwYCJP`<br/>
-**Test Webhook Site:** `https://webhook.site/1b51c0a9-8368-4f48-a905-6e751e4bc24c`
+**Test Webhook Site:** `https://webhook.site/1b51c0a9-8368-4f48-a905-6e751e4bc24c`<br/>
+**Video Documentation:** `https://www.loom.com/share/4ee6ccb991604647813932e2c304ba01`
 
 ColdGuard একটি **API-first backend** সিস্টেম। ওষুধ ও খাদ্য উৎপাদনকারী কোম্পানিগুলোর (Tenant) ফ্রিজ বা কোল্ড-স্টোরেজের সেন্সর প্রতি মিনিটে তাপমাত্রার ডাটা পাঠায়। সিস্টেমটি সেই রিডিং গ্রহণ করে, কোম্পানির নির্ধারিত রুল যাচাই করে এবং রুল ভঙ্গ হলে কোম্পানির নিজস্ব URL-এ **HMAC-সাইন করা webhook** পাঠায়। এখানে সম্পূর্ণ ডাটা আইসোলেশন নিশ্চিত করা হয়েছে, যাতে এক কোম্পানির ডাটা অন্য কোম্পানি কোনোভাবেই দেখতে না পায়।
 
@@ -77,7 +78,7 @@ php artisan schedule:work                      # Offline sensor detection (প�
 
 ---
 
-## ২. Architecture Overview (সিস্টেম আর্কিটেকচার)
+## ২. Architecture Overview
 
 সিস্টেমটি মূলত দুটি প্রধান প্রবাহে (Data Flow) কাজ করে: **সেন্সর ইনজেশন পথ** (API Key ভিত্তিক) এবং **ড্যাশবোর্ড/ইউজার পথ** (Sanctum Token ভিত্তিক)।
 
@@ -178,16 +179,3 @@ flowchart LR
 - `GET/POST/PUT/DELETE /api/webhook-endpoints` — ওয়েবহুক এন্ডপয়েন্ট ম্যানেজমেন্ট
 - `POST /api/webhook-deliveries/{id}/resend` — ফেইল হওয়া ওয়েবহুক পুনরায় পাঠানো
 - `GET /api/reports/alerts`, `/sensor-status`, `/webhook-deliveries` — রিপোর্টিং API
-
-### Automated Tests ও Simulation চালানো
-```bash
-# টেস্ট স্যুট রান করা
-php artisan config:clear
-php artisan test
-
-# সেন্সর সিমুলেটর চালানো (Breach ও Alert টেস্ট করার জন্য)
-php scripts/simulate-sensors.php --key=sk_live_... --scenario=breach
-
-# লোকাল মক ওয়েবহুক রিসিভার চালানো
-WEBHOOK_SECRET=whsec_... php -S 127.0.0.1:9000 scripts/mock-receiver.php
-```

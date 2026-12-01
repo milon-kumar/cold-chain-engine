@@ -26,6 +26,7 @@ class UpdateAlertRuleRequest extends FormRequest
         return [
             'condition' => ['sometimes', Rule::in(['>', '<'])],
             'threshold' => ['sometimes', 'numeric'],
+            'current_state' => ['sometimes', Rule::in(['OK', 'ALERTING', 'RESOLVED'])],
             'duration_minutes' => ['sometimes', 'integer', 'min:0', 'max:10080'],
         ];
     }

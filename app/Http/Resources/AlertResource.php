@@ -20,7 +20,7 @@ class AlertResource extends JsonResource
             'sensor'          => new SensorResource($this->whenLoaded('sensor')),
             'alert_rule_id'   => $this->alert_rule_id,
             'triggered_value' => $this->triggered_value,
-            'state'           => $this->resolved_at ? 'RESOLVED' : 'ALERTING',
+            'current_state'   => $this->current_state,
             'started_at'      => $this->started_at?->toIso8601String(),
             'resolved_at'     => $this->resolved_at?->toIso8601String(),
         ];

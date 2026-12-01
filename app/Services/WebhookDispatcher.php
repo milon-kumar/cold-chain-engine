@@ -13,8 +13,7 @@ class WebhookDispatcher
     {
         $tenantId = app('tenant')->id;
 
-        $endpoints = WebhookEndpoint::where('is_active', true)->get()
-            ->filter(fn ($endpoint) => in_array($eventType, $endpoint->events ?? [], true));
+        $endpoints = WebhookEndpoint::where('is_active', true)->get()->filter(fn ($endpoint) => in_array($eventType, $endpoint->events ?? [], true));
 
         foreach ($endpoints as $endpoint) {
             $eventId = (string) Str::uuid();

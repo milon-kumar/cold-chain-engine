@@ -36,4 +36,11 @@ class AuthController extends Controller
 
         return ApiResponse::success(new UserResource($user));
     }
+
+    public function logout(Request $request): JsonResponse
+    {
+        $request->user()?->currentAccessToken()?->delete();
+        return ApiResponse::success(null, 'Logged out successfully');
+    }
+
 }
