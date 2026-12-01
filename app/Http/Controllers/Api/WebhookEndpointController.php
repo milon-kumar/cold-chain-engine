@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Http\Requests\StoreWebhookEndpointRequest;
 use App\Http\Requests\UpdateWebhookEndpointRequest;
 use App\Http\Resources\WebhookEndpointResource;
@@ -23,8 +22,6 @@ class WebhookEndpointController extends Controller
 
     public function show(WebhookEndpoint $webhookEndpoint): JsonResponse
     {
-        $this->authorize('view', $webhookEndpoint);
-
         return ApiResponse::success(new WebhookEndpointResource($webhookEndpoint));
     }
 
@@ -50,7 +47,6 @@ class WebhookEndpointController extends Controller
 
     public function destroy(WebhookEndpoint $webhookEndpoint): JsonResponse
     {
-        $this->authorize('delete', $webhookEndpoint);
         $webhookEndpoint->delete();
 
         return ApiResponse::success(null, 'Webhook endpoint deleted');

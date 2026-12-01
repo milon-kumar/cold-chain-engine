@@ -41,9 +41,7 @@ class AlertRuleController extends Controller
 
     public function destroy(AlertRule $alertRule): JsonResponse
     {
-        $this->authorize('delete', $alertRule);
         $alertRule->delete();
-
         return ApiResponse::success(null, 'Alert rule deleted');
     }
 }
