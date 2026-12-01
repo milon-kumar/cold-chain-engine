@@ -1,7 +1,8 @@
 # ColdGuard: Multi-tenant Cold-Chain Alert Engine
 
 **GitHub Repository:** `https://github.com/milon-kumar/cold-chain-engine.git` <br/>
-**Api Documentation:** `https://documenter.getpostman.com/view/17293494/2sBYPwYCJP`
+**Api Documentation:** `https://documenter.getpostman.com/view/17293494/2sBYPwYCJP`<br/>
+**Test Webhook Site:** `https://webhook.site/1b51c0a9-8368-4f48-a905-6e751e4bc24c`
 
 ColdGuard একটি **API-first backend** সিস্টেম। ওষুধ ও খাদ্য উৎপাদনকারী কোম্পানিগুলোর (Tenant) ফ্রিজ বা কোল্ড-স্টোরেজের সেন্সর প্রতি মিনিটে তাপমাত্রার ডাটা পাঠায়। সিস্টেমটি সেই রিডিং গ্রহণ করে, কোম্পানির নির্ধারিত রুল যাচাই করে এবং রুল ভঙ্গ হলে কোম্পানির নিজস্ব URL-এ **HMAC-সাইন করা webhook** পাঠায়। এখানে সম্পূর্ণ ডাটা আইসোলেশন নিশ্চিত করা হয়েছে, যাতে এক কোম্পানির ডাটা অন্য কোম্পানি কোনোভাবেই দেখতে না পায়।
 
